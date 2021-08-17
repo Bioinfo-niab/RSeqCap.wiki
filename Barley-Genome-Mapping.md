@@ -61,3 +61,4 @@
         cat IsoformHeader.txt RSEM_isoforms_results1.out|grep -v "results"|sed 's/"//g' >RSEM_isofroms_results.out
 
         rm RSEM_genes_results1.out RSEM_isoforms_results1.out GeneHeader.txt IsoformHeader.txt
+
