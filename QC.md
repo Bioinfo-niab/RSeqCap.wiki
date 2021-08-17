@@ -76,7 +76,8 @@ SORTMERNA_DB="/bioinfo/sortmerna-2.1b/rRNA_databases/silva-bac-16s-id90.fasta,/b
 Comment
 
 ## 7. Read merging
-   # find rRNACleanReads -name "*_1.fq.gz"|sort|while read FW
+  
+       find rRNACleanReads -name "*_1.fq.gz"|sort|while read FW
         do
                 FILEBASE=$(basename "${FW%-sortmerna_1.fq.gz}")
                 RV=$(echo $FW|sed 's/_1/_2/');
