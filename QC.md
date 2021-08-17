@@ -84,3 +84,6 @@ Comment
                 echo -e "R1="$FW"\tR2="$RV"\t"SampleName:$FILEBASE
                 pear -f $FW -r $RV -o Merge_rRNACleanRead/$FILEBASE
        done
+
+
+
