@@ -1,12 +1,16 @@
-### 1. Merging of Genotype replicates in Genotype
 #!/usr/bin/bash
-cat Genotype.ids |while read line; do echo $line;
-find rRNACleanReads -name "*.fq.gz"|grep $line|grep "_1"|xargs zcat|gzip -9 >SNPs/$line"_R1.fq.gz";
-find rRNACleanReads -name "*.fq.gz"|grep $line|grep "_2"|xargs zcat|gzip -9 >SNPs/$line"_R2.fq.gz";
-done 
+
+#### 1. Merging of Genotype replicates in Genotype
+   cat Genotype.ids |while read line; do echo $line
+
+   find rRNACleanReads -name "*.fq.gz"|grep $line|grep "_1"|xargs zcat|gzip -9 >SNPs/$line"_R1.fq.gz"
+
+   find rRNACleanReads -name "*.fq.gz"|grep $line|grep "_2"|xargs zcat|gzip -9 >SNPs/$line"_R2.fq.gz"
+
+  done 
 
 #### 2. mapping
-REF="GENOME_data/150831_barley_pseudomolecules.fasta"
+`` REF="GENOME_data/150831_barley_pseudomolecules.fasta"
 #GTF="Hv_IBSC_PGSB_r1_HighConf.gtf"
 #INDEX="GENOME_data"
 MAPPING="SNPs_Mapping"
@@ -19,7 +23,7 @@ MAPPING="SNPs_Mapping"
           STAR --genomeDir $INDEX/star --sjdbGTFfile $INDEX/$GTF --readFilesIn $R1 $R2 --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate \
           --outFilterMultimapNmax 10 --outSAMunmapped Within --quantMode TranscriptomeSAM GeneCounts --twopassMode Basic --runThreadN $THREAD \
           --outFileNamePrefix $MAPPING/$Basename --sjdbOverhang 100 --outSAMattrRGline ID:$Basename PL:illumina PU:$Basename"-201710" LIB:KAPA SM:$Basename LB:$Basename"-3RNAseq"
-        done
+        done``
 
 
 #### 3. FreeBayes running
