@@ -19,13 +19,13 @@ MAPPING="SNPs_Mapping"
 #THREAD=1
 #READS="SNPs_Reads"
         ## TO run first pass mapping
-#        for i in $READS/*_R1.fq.gz
-#        do
-#          Basename=$(basename "${i%_R1.fq.gz}"); R1=$i; R2=$READS/$Basename"_R2.fq.gz"; echo $Basename $R1 $R2
-#          STAR --genomeDir $INDEX/star --sjdbGTFfile $INDEX/$GTF --readFilesIn $R1 $R2 --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate \
-#          --outFilterMultimapNmax 10 --outSAMunmapped Within --quantMode TranscriptomeSAM GeneCounts --twopassMode Basic --runThreadN $THREAD \
-#          --outFileNamePrefix $MAPPING/$Basename --sjdbOverhang 100 --outSAMattrRGline ID:$Basename PL:illumina PU:$Basename"-201710" LIB:KAPA SM:$Basename LB:$Basename"-3RNAseq"
-#        done
+        for i in $READS/*_R1.fq.gz
+        do
+          Basename=$(basename "${i%_R1.fq.gz}"); R1=$i; R2=$READS/$Basename"_R2.fq.gz"; echo $Basename $R1 $R2
+          STAR --genomeDir $INDEX/star --sjdbGTFfile $INDEX/$GTF --readFilesIn $R1 $R2 --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate \
+          --outFilterMultimapNmax 10 --outSAMunmapped Within --quantMode TranscriptomeSAM GeneCounts --twopassMode Basic --runThreadN $THREAD \
+          --outFileNamePrefix $MAPPING/$Basename --sjdbOverhang 100 --outSAMattrRGline ID:$Basename PL:illumina PU:$Basename"-201710" LIB:KAPA SM:$Basename LB:$Basename"-3RNAseq"
+        done
 
 
 #### 3. FreeBayes running
