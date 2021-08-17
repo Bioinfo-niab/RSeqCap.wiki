@@ -1,9 +1,14 @@
 ## Merging of Genotype replicates in Genotype
+
 ``
 #!/usr/bin/bash
+
 cat Genotype.ids |while read line; do echo $line;
+
 find rRNACleanReads -name "*.fq.gz"|grep $line|grep "_1"|xargs zcat|gzip -9 >SNPs/$line"_R1.fq.gz";
+
 find rRNACleanReads -name "*.fq.gz"|grep $line|grep "_2"|xargs zcat|gzip -9 >SNPs/$line"_R2.fq.gz";
+
 done
 ``
 
